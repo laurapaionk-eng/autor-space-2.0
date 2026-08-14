@@ -1,1 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LivroTexto — Rede de Textos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>📖 LivroTexto</h1>
+        <div class="user-area">
+            <button id="btnLogin">Entrar/Cadastrar</button>
+            <button id="btnPerfil" style="display:none;">Meu Perfil</button>
+            <button id="btnSair" style="display:none;">Sair</button>
+        </div>
+    </header>
 
+    <!-- Área de Filtros -->
+    <section class="filters">
+        <h3>Filtrar Postagens</h3>
+        <select id="filtroIdade">
+            <option value="todas">Todas as Faixas Etárias</option>
+            <option value="livre">Livre</option>
+            <option value="10+">10+</option>
+            <option value="12+">12+</option>
+            <option value="14+">14+</option>
+            <option value="16+">16+</option>
+            <option value="18+">18+</option>
+        </select>
+        <select id="filtroGenero">
+            <option value="todos">Todos os Gêneros</option>
+            <option value="romance">Romance</option>
+            <option value="fantasia">Fantasia</option>
+            <option value="ficcao">Ficção</option>
+            <option value="poesia">Poesia</option>
+            <option value="terror">Terror</option>
+            <option value="drama">Drama</option>
+            <option value="outro">Outro</option>
+        </select>
+    </section>
+
+    <!-- Área de Criar Postagem -->
+    <section id="criarPostagem" class="card" style="display:none;">
+        <h2>✍️ Criar Nova Postagem</h2>
+        <textarea id="textoPost" placeholder="Escreva seu texto aqui..." required></textarea>
+        <div class="linha-form">
+            <select id="faixaEtariaPost">
+                <option value="livre">Livre</option>
+                <option value="10+">10+</option>
+                <option value="12+">12+</option>
+                <option value="14+">14+</option>
+                <option value="16+">16+</option>
+                <option value="18+">18+</option>
+            </select>
+            <select id="generoPost">
+                <option value="romance">Romance</option>
+                <option value="fantasia">Fantasia</option>
+                <option value="ficcao">Ficção</option>
+                <option value="poesia">Poesia</option>
+                <option value="terror">Terror</option>
+                <option value="drama">Drama</option>
+                <option value="outro">Outro</option>
+            </select>
+        </div>
+        <label class="checkbox-label">
+            <input type="checkbox" id="privadoPost"> Perfil/Página Privada (apenas seguidores)
+        </label>
+        <label class="checkbox-label">
+            <input type="checkbox" id="importantePost"> ⚠️ Marcar como Importante
+        </label>
+        <button id="btnPublicar">Publicar</button>
+        <p id="mensagemValidacao" class="aviso"></p>
+    </section>
+
+    <!-- Área de Postagens -->
+    <section id="feed">
+        <h2>📝 Postagens Recentes</h2>
+        <div id="listaPostagens"></div>
+    </section>
+
+    <!-- Modal de Login/Cadastro -->
+    <div id="modalLogin" class="modal">
+        <div class="modal-conteudo">
+            <span class="fechar">&times;</span>
+            <h2>Entrar / Cadastrar</h2>
+            <input type="text" id="nomeUsuario" placeholder="Seu nome de usuário">
+            <input type="number" id="idadeUsuario" placeholder="Sua idade" min="1">
+            <button id="btnEntrar">Entrar/Cadastrar</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
